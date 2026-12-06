@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Проект РНФ №XX-XX-XXXXX «Название проекта»</title>
+<meta name="description" content="Официальный сайт проекта: история, команда, публикации, контакты.">
+<style>
+  :root {
+    --primary: #1a5d3a;
+    --accent: #e8a33d;
+    --bg: #f7f9f7;
+    --text: #1d2a22;
+    --muted: #5c6b60;
+    --card: #ffffff;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text); background: var(--bg); line-height: 1.6;
+  }
+  img { max-width: 100%; display: block; border-radius: var(--radius); }
+  a { color: var(--primary); }
+
+  /* ===== Навигация ===== */
+  header.site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e3ebe5;
+  }
+  .nav-wrap {
+    max-width: 1100px; margin: 0 auto; padding: .8rem 1.2rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .logo { font-weight: 700; font-size: 1.05rem; color: var(--primary); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 1.1rem; list-style: none; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+  nav a:hover { color: var(--primary); }
+
+  /* ===== Hero ===== */
+  .hero {
+    max-width: 1100px; margin: 0 auto; padding: 4rem 1.2rem 3rem;
+    text-align: center;
+  }
+  .hero .badge {
+    display: inline-block; background: #e5f1e9; color: var(--primary);
+    padding: .35rem .9rem; border-radius: 999px; font-size: .8rem; font-weight: 600;
+    margin-bottom: 1rem; letter-spacing: .02em;
+  }
+  .hero h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); line-height: 1.15; margin-bottom: 1rem; }
+  .hero h1 em { color: var(--primary); font-style: normal; }
+  .hero p { max-width: 680px; margin: 0 auto 2rem; color: var(--muted); font-size: 1.05rem; }
+  .btn {
+    display: inline-block; background: var(--primary); color: #fff; text-decoration: none;
+    padding: .8rem 1.8rem; border-radius: 999px; font-weight: 600;
+    transition: transform .15s ease, background .2s;
+  }
+  .btn:hover { background: #144a2e; transform: translateY(-2px); }
+  .btn.secondary { background: transparent; color: var(--primary); border: 2px solid var(--primary); margin-left: .5rem; }
+  .btn.secondary:hover { background: #e5f1e9; }
+
+  /* ===== Секции ===== */
+  section { max-width: 1100px; margin: 0 auto; padding: 3.5rem 1.2rem; }
+  section h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 1.5rem; position: relative; padding-left: 1rem;
+  }
+  section h2::before {
+    content: ""; position: absolute; left: 0; top: .15em; bottom: .15em; width: 6px;
+    background: var(--accent); border-radius: 3px;
+  }
+  .lead { color: var(--muted); max-width: 780px; margin-bottom: 1.5rem; }
+
+  /* ===== Таймлайн ===== */
+  .timeline { display: grid; gap: 1rem; }
+  .tl-item {
+    background: var(--card); border-radius: var(--radius); padding: 1.2rem 1.4rem;
+    border-left: 4px solid var(--accent); box-shadow: 0 2px 10px rgba(0,0,0,.04);
+    display: flex; gap: 1.2rem; align-items: baseline; flex-wrap: wrap;
+  }
+  .tl-year { font-weight: 800; color: var(--primary); font-size: 1.15rem; min-width: 4rem; }
+
+  /* ===== Галерея ===== */
+  .gallery {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;
+  }
+  .gallery figure { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+  .gallery img { aspect-ratio: 4/3; object-fit: cover; border-radius: 0; }
+  .gallery figcaption { padding: .6rem .9rem; font-size: .85rem; color: var(--muted); }
+
+  /* ===== Видео ===== */
+  .video-wrap {
+    position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+    border-radius: var(--radius); box-shadow: 0 4px 20px rgba(0,0,0,.1);
+  }
+  .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* ===== Команда ===== */
+  .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; }
+  .person {
+    background: var(--card); border-radius: var(--radius); padding: 1.4rem; text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05); transition: transform .15s;
+  }
+  .person:hover { transform: translateY(-4px); }
+  .person .avatar {
+    width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #4d8a66);
+    color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 1.4rem;
+    margin: 0 auto 1rem; overflow: hidden;
+  }
+  .person .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .person h3 { font-size: 1.05rem; margin-bottom: .2rem; }
+  .person .role { color: var(--accent); font-size: .88rem; font-weight: 600; }
+
+  /* ===== Публикации ===== */
+  .pubs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+  .pub-card {
+    background: var(--card); border-radius: var(--radius); padding: 1.4rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+  }
+  .pub-card h3 { font-size: 1.05rem; margin-bottom: .8rem; color: var(--primary); }
+  .pub-card ul { list-style: none; display: grid; gap: .6rem; }
+  .pub-card li { font-size: .92rem; padding-left: 1.4rem; position: relative; }
+  .pub-card li::before { content: "📄"; position: absolute; left: 0; }
+  .pub-card a { color: var(--text); text-decoration: none; border-bottom: 1px dashed var(--accent); }
+  .pub-card a:hover { color: var(--primary); }
+
+  /* ===== Форма ===== */
+  .form-card {
+    background: var(--card); border-radius: var(--radius); padding: 2rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,.06); max-width: 640px;
+  }
+  .form-card form { display: grid; gap: 1rem; }
+  .form-card label { font-size: .85rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: .3rem; }
+  .form-card input, .form-card textarea {
+    width: 100%; padding: .75rem .9rem; border: 1px solid #d5e0d9; border-radius: 10px;
+    font: inherit; background: #fbfdfb; transition: border-color .2s;
+  }
+  .form-card input:focus, .form-card textarea:focus { outline: none; border-color: var(--primary); }
+  .form-card textarea { min-height: 120px; resize: vertical; }
+  .form-card button {
+    background: var(--primary); color: #fff; border: 0; padding: .85rem; border-radius: 10px;
+    font: inherit; font-weight: 600; cursor: pointer; transition: background .2s;
+  }
+  .form-card button:hover { background: #144a2e; }
+  .form-note { font-size: .8rem; color: var(--muted); margin-top: .5rem; }
+
+  /* ===== Футер ===== */
+  footer {
+    background: #12241a; color: #c8d8cd; text-align: center; padding: 2rem 1.2rem; font-size: .88rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 640px) {
+    nav ul { gap: .7rem; }
+    nav a { font-size: .82rem; }
+    .btn.secondary { margin-left: 0; margin-top: .6rem; }
+    .tl-item { flex-direction: column; gap: .3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= НАВИГАЦИЯ ================= -->
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="logo" href="#top">Мини-<span>электро-трактор</span></a>
+    <nav>
+      <ul>
+        <li><a href="#history">История</a></li>
+        <li><a href="#gallery">Фото</a></li>
+        <li><a href="#video">Видео</a></li>
+        <li><a href="#team">Команда</a></li>
+        <li><a href="#pubs">Публикации</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <div class="badge">Проект РНФ №25-26-00080</div>
+  <h1>Мини-<em>электро-трактор</em><br>с дистанционным управлением</h1>
+  <p>От эскиза на салфетке до действующего прототипа. Мы создаём технику, которая упрощает жизнь каждому.</p>
+  <a class="btn" href="#contact">Связаться с нами</a>
+  <a class="btn secondary" href="#history">Узнать историю</a>
+</div>
+
+<!-- ================= ИСТОРИЯ ================= -->
+<section id="history">
+  <h2>История создания</h2>
+  <p class="lead">Наш путь начался в 2022 году с идеи создать на базе существующего мини-трактора мини-электро-трактор с дистанционным управлением. За три года мы прошли путь от эскизов до действующего прототипа.</p>
+  <div class="timeline">
+    <div class="tl-item"><span class="tl-year">2022</span><span>Идея и первые эскизы будущего мини-электро-трактора.</span></div>
+    <div class="tl-item"><span class="tl-year">2024</span><span>Собрана первая команда энтузиастов.</span></div>
+    <div class="tl-item"><span class="tl-year">2025</span><span>Получен грант Российского научного фонда на разработку.</span></div>
+    <div class="tl-item"><span class="tl-year">2026</span><span>Представлен действующий образец.</span></div>
+  </div>
+</section>
+
+<!-- ================= ФОТО ================= -->
+<section id="gallery">
+  <h2>Фотографии с этапов</h2>
+  <div class="gallery">
+    <figure>
+      <img src="https://picsum.photos/seed/stage1/600/450" alt="Этап 1 — концепт">
+      <figcaption>Этап 1 — концепт и эскизы</figcaption>
+    </figure>
+    <figure>
+      <img src="https://picsum.photos/seed/stage2/600/450" alt="Этап 2 — сборка">
+      <figcaption>Этап 2 — сборка прототипа</figcaption>
+    </figure>
+    <figure>
+      <img src="https://picsum.photos/seed/stage3/600/450" alt="Этап 3 — испытания">
+      <figcaption>Этап 3 — полевые испытания</figcaption>
+    </figure>
+    <!-- Добавьте свои <figure> с локальными фото: images/foto1.jpg -->
+  </div>
+</section>
+
+<!-- ================= ВИДЕО ================= -->
+<section id="video">
+  <h2>Видеоролик о разработке</h2>
+  <div class="video-wrap">
+    <!-- Замените ID видео на свой (YouTube) -->
+    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Видео о разработке" allowfullscreen></iframe>
+  </div>
+</section>
+
+<!-- ================= КОМАНДА ================= -->
+<section id="team">
+  <h2>Участники команды</h2>
+  <div class="team">
+    <div class="person">
+      <div class="avatar">ДМ</div>
+      <h3>Дмитрий Милько</h3>
+      <div class="role">Руководитель проекта</div>
+    </div>
+    <div class="person">
+      <div class="avatar">ВП</div>
+      <h3>Валерия Панина</h3>
+      <div class="role">Старший научный сотрудник</div>
+    </div>
+    <div class="person">
+      <div class="avatar">АГ</div>
+      <h3>Алексей Голаган</h3>
+      <div class="role">Младший научный сотрудник</div>
+    </div>
+    <div class="person">
+      <div class="avatar">КМ</div>
+      <h3>Константин Малий</h3>
+      <div class="role">Лаборант</div>
+    </div>
+    <!-- Чтобы добавить фото: замените содержимое .avatar на <img src="images/name.jpg" alt="..."> -->
+  </div>
+</section>
+
+<!-- ================= ПУБЛИКАЦИИ ================= -->
+<section id="pubs">
+  <h2>Публикационная активность</h2>
+  <p class="lead">Наши исследования и разработки отражены в статьях и патентах. Ниже — ссылки на ключевые публикации и охранные документы.</p>
+  <div class="pubs">
+    <div class="pub-card">
+      <h3>Статьи</h3>
+      <ul>
+        <li><a href="#" target="_blank" rel="noopener">Название статьи №1 — журнал, год</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Название статьи №2 — журнал, год</a></li>
+      </ul>
+    </div>
+    <div class="pub-card">
+      <h3>Патенты и свидетельства</h3>
+      <ul>
+        <li><a href="#" target="_blank" rel="noopener">Свидетельство о регистрации программы для ЭВМ №2026687189</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Заявка на полезную модель РФ</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ФОРМА ================= -->
+<section id="contact">
+  <h2>Обратная связь</h2>
+  <p class="lead">Оставьте сообщение — мы свяжемся с вами в ближайшее время. Все поля обязательны.</p>
+  <div class="form-card">
+    <!-- ВАРИАНТ 1 (бесплатно, без сервера): Formspree -->
+    <!-- Зарегистрируйтесь на formspree.io, получите ID формы и вставьте в action -->
+    <form action="https://formspree.io/f/ВАШ_ID" method="POST">
+      <div>
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name" required placeholder="Как к вам обращаться">
+      </div>
+      <div>
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com">
+      </div>
+      <div>
+        <label for="message">Сообщение</label>
+        <textarea id="message" name="message" required placeholder="Ваш вопрос или предложение"></textarea>
+      </div>
+      <button type="submit">Отправить</button>
+      <p class="form-note">Нажимая «Отправить», вы соглашаетесь на обработку персональных данных.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= ФУТЕР ================= -->
+<footer>
+  <p>Проект РНФ №25-26-00080 «Мини-электро-трактор». Документы на интеллектуальные права собственности.</p>
+  <p style="margin-top:.6rem">© <span id="year"></span> Команда проекта. Сайт создан на <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>.</p>
+</footer>
+
+<script>
+  // Автогод в футере
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
